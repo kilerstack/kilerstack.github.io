@@ -1,0 +1,39 @@
+# Compatibility and limits
+
+kilerstack is tested with the real `@supabase/supabase-js` client against a real server: more than 300 end-to-end tests
+cover auth, REST, storage, realtime, functions, cron, the panel and the migration tools.
+This page lists what works, what does not, and the known gaps.
+
+## Feature matrix
+
+| Area | Status | Notes |
+|---|---|---|
+| Auth: email and password, magic link, OTP | ✅ | GoTrue, the same server Supabase uses |
+| Auth: Google, Apple, GitHub, `signInWithIdToken` | ✅ | Configure in the panel |
+| Auth: MFA (TOTP) | ✅ | |
+| Auth: phone (SMS), SAML, Web3 | ❌ | Not configured in the panel yet |
+| Auth: emails | ⚠️ | Needs SMTP per project. Without it, reset and invite mails are not sent |
+| REST (PostgREST), RLS, RPC | ✅ | `max_rows` 1000, exposed schemas configurable |
+| Storage: buckets, upload, download, list, move, copy | ✅ | RLS on `storage.objects` and `storage.buckets` |
+| Storage: signed URLs, signed uploads, public buckets | ✅ | |
+| Storage: image transforms (`render/image`) | ❌ | 501 |
+| Storage: resumable uploads (TUS), S3 protocol | ❌ | 501 |
+| Realtime: `postgres_changes`, broadcast, presence, private channels | ✅ | One shared Realtime container |
+| Realtime: database broadcast (`realtime.send`) | ⚠️ | Works for one project per server |
+| Edge Functions | ✅ | Official edge-runtime, secrets, `verify_jwt` |
+| `pg_cron`, `pg_net` | ✅ | Replaced by kilerstack (`cron.schedule`, `net.http_post` work) |
+| Migrations (`supabase/migrations`) | ✅ | `kilerstack db push` |
+| Branching, analytics, vector buckets, AI assistant | ❌ | Out of scope |
+
+## Known gaps
+
+- **Cold Realtime tenant.** On a project without subscribers, the first rows after `SUBSCRIBED` can be missed.
+  Subscribe early, or read once after subscribing.
+- **Rate limits are per IP.** Sign-in, OTP and mail endpoints are limited per client IP and project.
+  A slow attack on one account from many IPs is not stopped.
+- **Password reset without SMTP** answers 200 and sends nothing. kilerstack warns in the CLI and the panel.
+- **Shared trust.** All projects share Postgres roles. Edge Functions receive a database URL with wide rights.
+  Isolation holds against users of your apps, not against a hostile project owner.
+- **One server.** There is no clustering or failover. Copy the nightly backups off the server.
+
+Found something else? [Open an issue](https://github.com/kilerstack/kilerstack/issues/new/choose).
