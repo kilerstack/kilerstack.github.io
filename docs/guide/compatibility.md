@@ -11,13 +11,15 @@ This page lists what works, what does not, and the known gaps.
 | Auth: email and password, magic link, OTP | ✅ | GoTrue, the same server Supabase uses |
 | Auth: Google, Apple, GitHub, `signInWithIdToken` | ✅ | Configure in the panel |
 | Auth: MFA (TOTP) | ✅ | |
-| Auth: phone (SMS), SAML, Web3 | ❌ | Not configured in the panel yet |
+| Auth: phone (SMS) | ✅ | Twilio, Twilio Verify, MessageBird, Textlocal, Vonage: set the provider and its keys in the panel; you need your own account |
+| Auth: SAML, Web3 | ❌ | Not available |
 | Auth: emails | ⚠️ | Needs SMTP per project. Without it, reset and invite mails are not sent |
 | REST (PostgREST), RLS, RPC | ✅ | `max_rows` 1000, exposed schemas configurable |
 | Storage: buckets, upload, download, list, move, copy | ✅ | RLS on `storage.objects` and `storage.buckets` |
 | Storage: signed URLs, signed uploads, public buckets | ✅ | |
-| Storage: image transforms (`render/image`) | ❌ | 501 |
-| Storage: resumable uploads (TUS), S3 protocol | ❌ | 501 |
+| Storage: image transforms (`render/image`) | ✅ | JPEG, PNG, GIF and WebP sources; the source type is kept (no AVIF or WebP output); 25 MiB and 25 megapixels at most |
+| Storage: resumable uploads (TUS) | ✅ | TUS 1.0.0, tested with `tus-js-client`; RLS applies |
+| Storage: S3 protocol | ❌ | 501 |
 | Realtime: `postgres_changes`, broadcast, presence, private channels | ✅ | One shared Realtime container |
 | Realtime: database broadcast (`realtime.send`) | ✅ / ⚠️ | Builtin Realtime: every project. The Supabase container: one project per server |
 | Edge Functions | ✅ | Official edge-runtime, secrets, `verify_jwt` |
@@ -29,8 +31,8 @@ This page lists what works, what does not, and the known gaps.
 
 - **Cold Realtime tenant.** With the Supabase Realtime container, the first rows after `SUBSCRIBED` can be missed on a project
   without subscribers. The builtin Realtime does not have this gap. See [Components](./components).
-- **Rate limits are per IP.** Sign-in, OTP and mail endpoints are limited per client IP and project.
-  A slow attack on one account from many IPs is not stopped.
+- **Rate limits.** Sign-in, OTP and mail endpoints are limited per client IP and per account (anon key only).
+  Limits are kept in memory and reset when the server restarts.
 - **Password reset without SMTP** answers 200 and sends nothing. kilerstack warns in the CLI and the panel.
 - **Shared trust.** All projects share Postgres roles. Edge Functions receive a database URL with wide rights.
   Isolation holds against users of your apps, not against a hostile project owner.

@@ -60,9 +60,16 @@ After any firewall change, test one function call, not only the public ports.
 
 ## Rate limits
 
-Per client IP and project, per minute, anon key only: 30 to `/auth/v1/token`, 30 to OTP and MFA verify, 10 to each of
-signup, recover, otp, magiclink and resend. Over the limit: 429 with `Retry-After`. Panel login locks after 5 failures for 15 minutes.
-The count is per IP, not per account.
+Anon key only (`service_role` is exempt). Over a limit: 429 with `Retry-After`.
+
+Per client IP and project, per minute: 30 to `/auth/v1/token`, 30 to OTP and MFA verify, 10 to each of
+signup, recover, otp, magiclink and resend.
+
+Per account (a hash of the e-mail address or phone number, any IP), so a slow attack from many addresses is stopped too:
+10 password sign-ins per 5 minutes, 10 code checks (`/auth/v1/verify`) per 10 minutes, 5 mails (recover, otp, magiclink, resend)
+per 10 minutes. The counters live in memory: a restart resets them.
+
+Panel login locks after 5 failures for 15 minutes.
 
 ## Update
 
@@ -75,8 +82,8 @@ Restarting kilerstack does not stop project containers. Only the gateway is down
 
 ## Backups
 
-Nightly `pg_dump` per project into `<data>/backups`, on the same disk. Copy them off the server
-(for example to S3 or R2). One disk failure otherwise loses everything.
+Nightly `pg_dump` per project into `<data>/backups`, on the same disk. Set an S3-compatible bucket (R2, S3, MinIO) and kilerstack
+copies every backup there: see "Off-server copies" in [CLI and operations](./operations). One disk failure otherwise loses everything.
 
 ## Checklist after each deploy
 
