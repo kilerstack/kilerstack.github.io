@@ -19,7 +19,7 @@ This page lists what works, what does not, and the known gaps.
 | Storage: image transforms (`render/image`) | ❌ | 501 |
 | Storage: resumable uploads (TUS), S3 protocol | ❌ | 501 |
 | Realtime: `postgres_changes`, broadcast, presence, private channels | ✅ | One shared Realtime container |
-| Realtime: database broadcast (`realtime.send`) | ⚠️ | Works for one project per server |
+| Realtime: database broadcast (`realtime.send`) | ✅ / ⚠️ | Builtin Realtime: every project. The Supabase container: one project per server |
 | Edge Functions | ✅ | Official edge-runtime, secrets, `verify_jwt` |
 | `pg_cron`, `pg_net` | ✅ | Replaced by kilerstack (`cron.schedule`, `net.http_post` work) |
 | Migrations (`supabase/migrations`) | ✅ | `kilerstack db push` |
@@ -27,8 +27,8 @@ This page lists what works, what does not, and the known gaps.
 
 ## Known gaps
 
-- **Cold Realtime tenant.** On a project without subscribers, the first rows after `SUBSCRIBED` can be missed.
-  Subscribe early, or read once after subscribing.
+- **Cold Realtime tenant.** With the Supabase Realtime container, the first rows after `SUBSCRIBED` can be missed on a project
+  without subscribers. The builtin Realtime does not have this gap. See [Components](./components).
 - **Rate limits are per IP.** Sign-in, OTP and mail endpoints are limited per client IP and project.
   A slow attack on one account from many IPs is not stopped.
 - **Password reset without SMTP** answers 200 and sends nothing. kilerstack warns in the CLI and the panel.

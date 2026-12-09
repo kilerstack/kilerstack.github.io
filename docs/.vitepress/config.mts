@@ -43,6 +43,7 @@ export default defineConfig({
           text: 'Run',
           items: [
             { text: 'Deploy to a server', link: '/guide/deploy' },
+            { text: 'Components and switches', link: '/guide/components' },
             { text: 'Compatibility and limits', link: '/guide/compatibility' },
           ],
         },
