@@ -7,11 +7,10 @@ The Supabase clients also work with kilerstack. See [Connect client libraries](/
 
 ## Install
 
-The package is not on PyPI yet. Install it from a clone of the repository:
+The package is not on PyPI yet. Install it from the Git repository:
 
 ```sh
-git clone https://github.com/kilerstack/kilerstack
-pip install ./kilerstack/clients/python
+pip install "git+https://github.com/kilerstack/kilerstack-clients@v0.1.0#subdirectory=python"
 ```
 
 It needs Python 3.10 or newer. It has two dependencies:
@@ -304,7 +303,7 @@ client = AsyncClient("https://x.example.com", "key", ClientOptions(http_client=h
 Run the tests of the library:
 
 ```sh
-cd clients/python
+cd python                       # in a clone of kilerstack-clients
 python -m venv .venv && .venv/bin/pip install -e ".[dev]"
 .venv/bin/pytest tests/unit
 KILERSTACK_TEST_ORIGIN=http://127.0.0.1:8000 KILERSTACK_TEST_ADMIN_PASSWORD=... .venv/bin/pytest tests/integration

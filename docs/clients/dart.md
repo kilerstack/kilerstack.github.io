@@ -7,7 +7,7 @@ The Supabase client libraries (`supabase_flutter`, `supabase`) also work with ki
 
 - Dart 3.5 or newer.
 - Dependencies: `http` and `web_socket_channel`. The realtime socket must also work on the web.
-- Source: [`clients/dart`](https://github.com/kilerstack/kilerstack/tree/main/clients/dart) in the kilerstack repository.
+- Source: [`dart/`](https://github.com/kilerstack/kilerstack-clients/tree/main/dart) in the kilerstack-clients repository.
 
 ## Install
 
@@ -17,8 +17,9 @@ There is no release on pub.dev yet. Use the repository:
 dependencies:
   kilerstack:
     git:
-      url: https://github.com/kilerstack/kilerstack
-      path: clients/dart
+      url: https://github.com/kilerstack/kilerstack-clients
+      path: dart
+      ref: v0.1.0
 ```
 
 ## Create a client

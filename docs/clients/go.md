@@ -8,18 +8,18 @@ with nothing else to install.
 
 - Go 1.22 or newer.
 - Every call takes a `context.Context`.
-- Source: [`clients/go`](https://github.com/kilerstack/kilerstack/tree/main/clients/go) in the kilerstack repository.
+- Source: [`go/`](https://github.com/kilerstack/kilerstack-clients/tree/main/go) in the kilerstack-clients repository.
 
 ## Install
 
-There is no release yet. Get the module from the repository:
+Releases use tags like `go/v0.1.0`. Get the module:
 
 ```sh
-go get github.com/kilerstack/kilerstack/clients/go@main
+go get github.com/kilerstack/kilerstack-clients/go@latest
 ```
 
 ```go
-import ks "github.com/kilerstack/kilerstack/clients/go"
+import ks "github.com/kilerstack/kilerstack-clients/go"
 ```
 
 ## Create a client
@@ -314,7 +314,7 @@ It checks row level security against the live row. `supabase-js` shows the same.
 ## Testing
 
 ```sh
-cd clients/go
+cd go                            # in a clone of kilerstack-clients
 go test -race ./...             # unit tests with fake HTTP and WebSocket servers; no Docker
 scripts/integration.sh          # starts a real kilerstack, creates a project, runs the integration tests
 ```

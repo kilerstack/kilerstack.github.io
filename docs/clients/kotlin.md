@@ -13,10 +13,10 @@ It uses no Android API, but kilerstack has not tested it on an Android device.
 
 ## Install
 
-The library is not on Maven Central yet. Build it from the kilerstack repository.
+The library is not on Maven Central yet. Build it from the kilerstack-clients repository.
 
-1. Clone the repository: `git clone https://github.com/kilerstack/kilerstack`.
-2. Go to `clients/kotlin`.
+1. Clone the repository: `git clone https://github.com/kilerstack/kilerstack-clients`.
+2. Go to `kotlin/`.
 3. Run `./gradlew publishToMavenLocal`.
 
 Then add it to your app:
@@ -389,7 +389,7 @@ For tests against a real server, the gateway limits the anon key to 10 sign-ups 
 Create test users with the admin API and the service_role key instead. See [Security settings](/how-to/security-settings).
 
 The library has 76 unit tests (MockWebServer, including a fake Phoenix server) and 36 integration tests.
-Run them from `clients/kotlin`:
+Run them from `kotlin/`:
 
 ```sh
 ./gradlew test             # unit tests

@@ -10,22 +10,22 @@ with no dependencies.
 |---|---|
 | Swift | 5.9 or newer. It builds in the Swift 6 language mode without warnings. |
 | Platforms | iOS 15, macOS 12, tvOS 15, watchOS 8. Linux is supported by design but not tested yet. |
-| Source | `clients/swift` in the [kilerstack repository](https://github.com/kilerstack/kilerstack) |
+| Source | `swift/` in the [kilerstack-clients repository](https://github.com/kilerstack/kilerstack-clients) |
 
 ## Install
 
-Add the package to `Package.swift`. Use a local path until the package has its own repository.
+Add the package to `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(path: "../kilerstack/clients/swift"),
+    .package(url: "https://github.com/kilerstack/kilerstack-clients", from: "0.1.0"),
 ],
 targets: [
-    .target(name: "MyApp", dependencies: [.product(name: "Kilerstack", package: "swift")]),
+    .target(name: "MyApp", dependencies: [.product(name: "Kilerstack", package: "kilerstack-clients")]),
 ]
 ```
 
-In Xcode, choose **File > Add Package Dependencies**, then **Add Local**, and pick the `clients/swift` folder.
+In Xcode, choose **File > Add Package Dependencies**, and paste `https://github.com/kilerstack/kilerstack-clients`.
 
 ## Create a client
 

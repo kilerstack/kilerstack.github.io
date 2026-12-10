@@ -10,8 +10,8 @@ The Supabase clients also work with kilerstack. See [Connect client libraries](/
 The package is not on npm yet. Build it from a clone of the repository:
 
 ```sh
-git clone https://github.com/kilerstack/kilerstack
-cd kilerstack/clients/typescript
+git clone https://github.com/kilerstack/kilerstack-clients
+cd kilerstack-clients/typescript
 npm install && npm run build
 npm pack                                  # creates kilerstack-client-0.1.0.tgz
 npm install ./kilerstack-client-0.1.0.tgz # in your project
@@ -333,7 +333,7 @@ const ks = createClient('http://kilerstack.test/p/abc', 'key', {
 ```
 
 For tests against a real server, start one with [Getting started](/guide/getting-started) and create a project for the test run.
-The package tests do this: `npm run test:integration` in `clients/typescript` needs `KS_ADMIN_PASSWORD` (and `KS_ORIGIN`, `KS_BIN`).
+The package tests do this: `npm run test:integration` in `typescript/` needs `KS_ADMIN_PASSWORD` (and `KS_ORIGIN`, `KS_BIN`).
 
 ## Limits
 

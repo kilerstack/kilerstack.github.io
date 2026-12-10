@@ -1,7 +1,7 @@
 # Client libraries
 
 kilerstack projects speak the Supabase protocol. The official Supabase client libraries work with them.
-These clients are small libraries from the kilerstack repository. They need no Supabase code.
+These clients are small libraries in the [kilerstack-clients](https://github.com/kilerstack/kilerstack-clients) repository. They need no Supabase code.
 
 Each client covers the same parts: Auth, the Data API (PostgREST), Storage, Edge Functions and Realtime.
 Each one has unit tests and tests against a real kilerstack server.
