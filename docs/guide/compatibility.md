@@ -17,7 +17,7 @@ This page lists what works, what does not, and the known gaps.
 | REST (PostgREST), RLS, RPC | ✅ | `max_rows` 1000, exposed schemas configurable |
 | Storage: buckets, upload, download, list, move, copy | ✅ | RLS on `storage.objects` and `storage.buckets` |
 | Storage: signed URLs, signed uploads, public buckets | ✅ | |
-| Storage: image transforms (`render/image`) | ✅ | JPEG, PNG, GIF and WebP sources; the source type is kept (no AVIF or WebP output); 25 MiB and 25 megapixels at most |
+| Storage: image transforms (`render/image`) | ✅ | JPEG, PNG, GIF and WebP sources; the source type is kept (`format=webp` or `avif` is accepted, the answer stays in the source format); 25 MiB and 25 megapixels at most |
 | Storage: resumable uploads (TUS) | ✅ | TUS 1.0.0, tested with `tus-js-client`; RLS applies |
 | Storage: S3 protocol | ❌ | 501 |
 | Realtime: `postgres_changes`, broadcast, presence, private channels | ✅ | One shared Realtime container |
@@ -31,6 +31,8 @@ This page lists what works, what does not, and the known gaps.
 
 - **Cold Realtime tenant.** With the Supabase Realtime container, the first rows after `SUBSCRIBED` can be missed on a project
   without subscribers. The builtin Realtime does not have this gap. See [Components](./components).
+- **Realtime and RLS.** For an INSERT or UPDATE on an RLS table, the row is read again from the table to check access
+  (the same SQL as Supabase). A row that is deleted within milliseconds may produce only its DELETE event.
 - **Rate limits.** Sign-in, OTP and mail endpoints are limited per client IP and per account (anon key only).
   Limits are kept in memory and reset when the server restarts.
 - **Password reset without SMTP** answers 200 and sends nothing. kilerstack warns in the CLI and the panel.
